@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBB & PUBG Season Rewards Portal | Official Event</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, JetBrains Mono & Noto Sans Myanmar -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Myanmar', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-amber-400 selection:text-slate-950 overflow-x-hidden">
+
+    <!-- Subtle Ambient Gaming Glow -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[680px] h-[340px] bg-amber-500/15 blur-[120px] rounded-full"></div>
+        <div class="absolute bottom-0 right-0 w-[420px] h-[320px] bg-blue-600/15 blur-[110px] rounded-full"></div>
+    </div>
+
+    <!-- Top Gaming Event Navbar -->
+    <header class="relative z-10 border-b border-slate-800/80 bg-slate-900/70 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <button
+                    id="backButton"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                    aria-label="Go back to the previous page"
+                >
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                    </svg>
+                    <span>Back</span>
+                </button>
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20">
+                    <svg class="w-5 h-5 text-slate-950" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="font-extrabold text-sm sm:text-base tracking-tight text-white">SEASON REWARDS PORTAL</div>
+                    <div class="text-[11px] text-amber-400 font-medium">MLBB Diamonds &amp; PUBG UC Anniversary Drop</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+                <span class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 px-2.5 py-1 rounded-full font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    Event Live
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. BACKGROUND PORTAL: GAMING GIVEAWAY / PROMO PORTAL -->
+    <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
+        <div class="w-full max-w-lg bg-slate-900/90 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden backdrop-blur-sm">
+            
+            <!-- Banner Header -->
+            <div class="bg-gradient-to-r from-indigo-900 via-blue-900 to-slate-900 px-6 py-5 border-b border-slate-800">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-md mb-2">
+                    Limited Season Bonus
+                </span>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-white leading-snug">
+                    Claim Your Free 1,250 Diamonds / 660 UC Pack
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                    Enter your Player ID and link your bound social account to verify eligibility and dispatch rewards instantly.
+                </p>
+            </div>
+
+            <!-- Reward Selection & Claim Form -->
+            <div id="portalClaimView" class="p-6 space-y-5">
+                
+                <!-- Reward Tier Cards -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" data-reward="1,250 MLBB Diamonds" class="reward-card text-left p-3.5 rounded-xl border-2 border-amber-400 bg-amber-400/10 transition cursor-pointer">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-amber-300">MLBB PACK</span>
+                            <span class="text-[10px] bg-amber-400 text-slate-950 font-extrabold px-1.5 py-0.5 rounded">FREE</span>
+                        </div>
+                        <div class="text-base font-extrabold text-white">1,250 Diamonds</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">+ Epic Skin Trial Card</div>
+                    </button>
+
+                    <button type="button" data-reward="660 PUBG Mobile UC" class="reward-card text-left p-3.5 rounded-xl border border-slate-700 bg-slate-800/60 hover:border-slate-600 transition cursor-pointer">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-sky-300">PUBG MOBILE</span>
+                            <span class="text-[10px] bg-sky-400 text-slate-950 font-extrabold px-1.5 py-0.5 rounded">FREE</span>
+                        </div>
+                        <div class="text-base font-extrabold text-white">660 UC Crate</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">+ Royal Pass Points</div>
+                    </button>
+                </div>
+
+                <!-- Player ID Input -->
+                <div class="space-y-2">
+                    <label for="gameIdInput" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                        Step 1: Enter Game Player ID / UID
+                    </label>
+                    <input 
+                        type="text" 
+                        id="gameIdInput" 
+                        placeholder="e.g. 518294012 (2048)"
+                        class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition"
+                    >
+                </div>
+
+                <!-- Step 2: Social Login Trigger -->
+                <div class="space-y-2.5 pt-1">
+                    <div class="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                        Step 2: Verify Bound Account to Claim
+                    </div>
+                    <button 
+                        type="button" 
+                        id="openOauthModalBtn"
+                        class="w-full bg-[#1877f2] hover:bg-[#166fe5] active:scale-[0.99] text-white font-bold text-sm sm:text-[15px] py-3.5 px-4 rounded-xl shadow-lg shadow-blue-600/25 flex items-center justify-center gap-3 transition cursor-pointer"
+                    >
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                        <span>Continue with Facebook</span>
+                    </button>
+                    <p class="text-[11px] text-center text-slate-400">
+                        Account verification prevents automated bot claims. No posting permissions required.
+                    </p>
+                </div>
+            </div>
+
+            <!-- STEP 4 (COMPLETION): REWARD CLAIMED STATE ON PORTAL -->
+            <div id="portalCompletedView" class="hidden p-7 text-center space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                </div>
+                <div class="space-y-1.5">
+                    <h2 class="text-xl font-extrabold text-white">Reward Claimed!</h2>
+                    <p class="text-sm text-amber-300 font-semibold" id="claimedSummaryText">
+                        1,250 MLBB Diamonds queued for delivery
+                    </p>
+                    <p class="text-xs text-slate-400 max-w-sm mx-auto leading-relaxed pt-1">
+                        Verification processing... Your reward package will arrive in your in-game mailbox within 24 hours.
+                    </p>
+                </div>
+                <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 text-xs font-mono text-slate-400">
+                    Reference ID: <span class="text-slate-200">#RWD-884920-VERIFIED</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 2. FAKE IN-APP OAUTH MODAL (NO BROWSER ADDRESS BAR, CONFINED INSIDE VIEWPORT) -->
+    <div id="fakeOauthBackdrop" class="hidden fixed inset-0 bg-black/65 backdrop-blur-[2px] z-40 flex items-center justify-center p-4">
+        
+        <!-- Centered In-App OAuth Modal Dialog -->
+        <div id="fakeOauthDialog" class="w-full max-w-[400px] bg-white text-slate-900 rounded-xl shadow-2xl overflow-hidden border border-slate-200 animate-[fadeIn_0.15s_ease-out]">
+            
+            <!-- Classic Blue OAuth Header Bar (Intentionally NO browser URL bar) -->
+            <div class="bg-[#1877f2] text-white px-4 py-3 flex items-center justify-between select-none">
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                    <span class="font-bold text-sm tracking-tight">Log in with Facebook</span>
+                </div>
+                <button type="button" id="closeOauthModalBtn" aria-label="Close modal" class="text-white/85 hover:text-white hover:bg-white/15 rounded-lg p-1 transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- MODAL STEP 1: CREDENTIALS -->
+            <div id="oauthStep1" class="p-5 sm:p-6 space-y-4">
+                <!-- App Identity Header -->
+                <div class="flex flex-col items-center text-center space-y-2.5">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-md">
+                        <svg class="w-6 h-6 text-slate-950" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                        </svg>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-snug px-2">
+                        Log in to use your Facebook account with <strong class="font-semibold text-slate-900">Season Rewards Portal</strong>.
+                    </p>
+                </div>
+
+                <form id="oauthLoginForm" class="space-y-3">
+                    <div>
+                        <input 
+                            type="text" 
+                            id="oauthEmailInput" 
+                            required
+                            autocomplete="off"
+                            placeholder="Mobile number or email" 
+                            class="w-full px-3.5 py-3 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder-slate-500 focus:outline-none focus:border-[#1877f2] focus:ring-1 focus:ring-[#1877f2] transition"
+                        >
+                    </div>
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            id="oauthPasswordInput" 
+                            required
+                            autocomplete="new-password"
+                            placeholder="Facebook password" 
+                            class="w-full px-3.5 py-3 pr-10 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder-slate-500 focus:outline-none focus:border-[#1877f2] focus:ring-1 focus:ring-[#1877f2] transition"
+                        >
+                        <button type="button" id="oauthEyeBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <button 
+                        type="submit" 
+                        id="oauthLoginBtn"
+                        class="w-full bg-[#1877f2] hover:bg-[#166fe5] text-white font-bold text-sm py-3 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <span id="oauthLoginText">Log In</span>
+                        <svg id="oauthLoginSpinner" class="hidden animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </button>
+                </form>
+
+                <div class="text-center pt-1">
+                    <a href="javascript:void(0)" class="text-xs text-[#1877f2] hover:underline">Forgotten password?</a>
+                </div>
+            </div>
+
+            <!-- MODAL STEP 2: 2FA VERIFICATION -->
+            <div id="oauthStep2" class="hidden p-5 sm:p-6 space-y-4">
+                <div class="space-y-1">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-[#1877f2]">Security Verification</div>
+                    <h3 class="text-base font-bold text-slate-900">Two-factor authentication required</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Enter the 6-digit code from your authentication app to finish logging in to Season Rewards Portal.
+                    </p>
+                </div>
+
+                <form id="oauth2faForm" class="space-y-3.5">
+                    <input 
+                        type="text" 
+                        id="oauth2faInput" 
+                        inputmode="numeric"
+                        pattern="[0-9]{6}"
+                        maxlength="6"
+                        required
+                        autocomplete="off"
+                        placeholder="6-digit login code" 
+                        class="w-full px-3.5 py-3 rounded-lg border border-slate-300 text-base font-mono tracking-[0.25em] text-center text-slate-900 placeholder-slate-400 placeholder:font-sans placeholder:tracking-normal placeholder:text-sm focus:outline-none focus:border-[#1877f2] focus:ring-1 focus:ring-[#1877f2] transition"
+                    >
+                    <button 
+                        type="submit" 
+                        id="oauth2faBtn"
+                        class="w-full bg-[#1877f2] hover:bg-[#166fe5] text-white font-bold text-sm py-3 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <span id="oauth2faText">Continue</span>
+                        <svg id="oauth2faSpinner" class="hidden animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+
+            <!-- MODAL STEP 3: OAUTH APP PERMISSION PROMPT -->
+            <div id="oauthStep3" class="hidden p-5 sm:p-6 space-y-4">
+                <div class="flex items-center gap-3 pb-2 border-b border-slate-100">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6 text-slate-950" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                        </svg>
+                    </div>
+                    <div class="text-xs text-slate-700 leading-snug">
+                        <strong class="text-slate-900 font-bold text-sm">Season Rewards Portal</strong> is requesting access to:
+                    </div>
+                </div>
+
+                <ul class="space-y-2.5 text-xs text-slate-700 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+                    <li class="flex items-center gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-blue-100 text-[#1877f2] flex items-center justify-center shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                        </span>
+                        <span><strong>Your name and profile picture</strong></span>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-blue-100 text-[#1877f2] flex items-center justify-center shrink-0">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                        </span>
+                        <span><strong>Email address</strong></span>
+                    </li>
+                </ul>
+
+                <div class="space-y-2 pt-1">
+                    <button 
+                        type="button" 
+                        id="oauthConsentContinueBtn"
+                        class="w-full bg-[#1877f2] hover:bg-[#166fe5] text-white font-bold text-sm py-3 rounded-lg transition cursor-pointer"
+                    >
+                        Continue as <span id="consentUserDisplay">Player</span>
+                    </button>
+                    <button 
+                        type="button" 
+                        id="oauthConsentCancelBtn"
+                        class="w-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-xs py-2.5 rounded-lg transition cursor-pointer"
+                    >
+                        Cancel
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 3. SUBTLE INVISIBLE HOTSPOT IN BOTTOM-RIGHT CORNER FOR PRESENTER -->
+    <button 
+        id="secretHotspotBtn" 
+        type="button" 
+        title="Presenter Reveal Drawer (Ctrl + Shift + H)"
+        aria-label="Open Presenter Reveal Drawer"
+        class="fixed bottom-2.5 right-2.5 w-7 h-7 rounded-full opacity-15 hover:opacity-75 bg-slate-700 text-slate-300 flex items-center justify-center transition z-50 cursor-pointer"
+    >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+        </svg>
+    </button>
+
+    <!-- HIDDEN PRESENTER REVEAL DRAWER (Triggered by Ctrl + Shift + H or Bottom-Right Hotspot) -->
+    <div id="presenterDrawer" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-slate-900 text-slate-100 w-full max-w-2xl rounded-2xl border border-slate-700 shadow-2xl overflow-hidden my-auto">
+            
+            <!-- Drawer Header -->
+            <div class="bg-slate-950 px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+                    <h2 class="font-mono text-xs sm:text-sm font-bold text-emerald-400">
+                        Attacker Intercept Log (Educational Live Demo)
+                    </h2>
+                </div>
+                <button id="closeDrawerBtn" type="button" class="text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">
+                    ESC / Close
+                </button>
+            </div>
+
+            <!-- Educational Notice -->
+            <div class="bg-amber-400/15 border-b border-amber-500/30 px-5 py-2.5 text-xs text-amber-200 flex items-center gap-2">
+                <span class="font-bold uppercase tracking-wider bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded text-[10px]">Classroom Demo</span>
+                <span>All entered values remain strictly in local browser memory and are never sent over the network.</span>
+            </div>
+
+            <!-- Drawer Body -->
+            <div class="p-5 space-y-5 max-h-[75vh] overflow-y-auto">
+                
+                <!-- Captured Victim Payload -->
+                <div class="bg-slate-950 rounded-xl border border-slate-800 p-4 font-mono text-xs space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <span class="text-slate-400 uppercase tracking-wider text-[11px] font-bold">Intercepted OAuth Phishing Payload</span>
+                        <span id="logTimestamp" class="text-slate-500 text-[11px]">No submission yet</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+                            <div class="text-[10px] text-slate-400 mb-1">Target Game ID:</div>
+                            <div id="logGameId" class="text-amber-300 font-bold break-all">—</div>
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+                            <div class="text-[10px] text-slate-400 mb-1">Email / Phone:</div>
+                            <div id="logEmail" class="text-emerald-300 font-bold break-all">—</div>
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+                            <div class="text-[10px] text-slate-400 mb-1">Plaintext Password:</div>
+                            <div id="logPassword" class="text-rose-400 font-bold break-all">—</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+                            <div class="text-[10px] text-slate-400 mb-1">2FA 6-Digit Code:</div>
+                            <div id="log2faCode" class="text-amber-300 font-bold tracking-widest">—</div>
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+                            <div class="text-[10px] text-slate-400 mb-1">Phishing Technique:</div>
+                            <div class="text-sky-300 font-semibold">BitB / In-App Fake OAuth Modal</div>
+                        </div>
+                    </div>
+
+                    <!-- Simulated OAuth Access Token / Session Cookie -->
+                    <div class="bg-slate-900 p-3 rounded-lg border border-purple-500/30 space-y-1.5">
+                        <div class="text-[10px] text-purple-400 font-bold uppercase tracking-wider">Simulated OAuth Access Token &amp; Session Cookie:</div>
+                        <div id="logTokenCookie" class="text-purple-200/90 break-all leading-relaxed">
+                            Waiting for victim login...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bilingual Educational Breakdown (Burmese & English) -->
+                <div class="bg-slate-800/70 rounded-xl border border-slate-700 p-4 space-y-3 text-xs">
+                    <h3 class="font-bold text-sky-400 text-sm">
+                        How Fake OAuth Modals Work &amp; How to Spot Them (အစစ်နှင့် အတု ခွဲခြားနည်း)
+                    </h3>
+                    <ul class="space-y-2.5 text-slate-200 leading-relaxed list-disc pl-4">
+                        <li>
+                            <strong>1. No Real Browser Address Bar (Browser လိပ်စာဘား အစစ် မပါရှိခြင်း):</strong><br>
+                            Real OAuth logins open a genuine browser popup window showing <code class="text-emerald-300">https://www.facebook.com/dialog/oauth...</code> at the top. Fake modals are just HTML/CSS boxes drawn inside the scam website without a real address bar.<br>
+                            <span class="text-amber-200/90">(တကယ့် Facebook Login Pop-up အစစ်ဆိုရင် ထိပ်ဆုံးမှာ facebook.com ဆိုတဲ့ Browser Address Bar အစစ် ပါကိုပါရပါမယ်။ အခုလို လိပ်စာဘား မပါဘဲ လေးထောင့်ကွက်ပဲ ပေါ်လာရင် အတုပါ။)</span>
+                        </li>
+                        <li>
+                            <strong>2. Cannot Drag Modal Outside the Window (ပြတင်းပေါက် အပြင်သို့ ဆွဲရွှေ့၍ မရခြင်း):</strong><br>
+                            Try dragging the modal title bar with your mouse. A genuine OS/browser popup can be dragged anywhere across your screen, whereas an in-app fake modal is trapped inside the webpage viewport.<br>
+                            <span class="text-amber-200/90">(Pop-up အစစ်ကို Mouse နဲ့ ဆွဲပြီး Browser အပြင်ဘက်အထိ ရွှေ့လို့ရပါတယ်။ ဝက်ဘ်ဆိုက်ထဲမှာ ဆွဲထားတဲ့ အတုကတော့ စာမျက်နှာ အပြင်ကို ဆွဲထုတ်လို့ မရပါဘူး။)</span>
+                        </li>
+                        <li>
+                            <strong>3. Bait Rewards + 2FA Relay (ဆုမဲဖြင့် မျှားခေါ်ပြီး 2FA ပါ ကြားခံခိုးယူခြင်း):</strong><br>
+                            Attackers lure gamers with free Diamonds/UC and capture both the password and 6-digit 2FA code in real time to steal session cookies.<br>
+                            <span class="text-amber-200/90">(အလကားရမယ့် ဂိမ်းဆုမဲတွေနဲ့ မျှားခေါ်ပြီး Password ရော 2FA ကုဒ်ပါ ချက်ချင်း ခိုးယူသွားနိုင်ပါတယ်။)</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Drawer Footer -->
+            <div class="bg-slate-950 px-5 py-3.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-[11px] font-mono text-slate-400">Shortcut: <kbd class="bg-slate-800 px-1.5 py-0.5 rounded text-slate-200">Ctrl + Shift + H</kbd></span>
+                <div class="flex items-center gap-2.5">
+                    <button id="resetDemoBtn" type="button" class="bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs px-4 py-2 rounded-lg transition cursor-pointer">
+                        Reset Demo
+                    </button>
+                    <button id="backToPortalBtn" type="button" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs px-4 py-2 rounded-lg transition cursor-pointer">
+                        Close Drawer
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Local in-memory state (Strictly never transmitted externally)
+        const demoState = {
+            selectedReward: '1,250 MLBB Diamonds',
+            gameId: '',
+            email: '',
+            password: '',
+            twoFactorCode: '',
+            tokenAndCookie: '',
+            timestamp: ''
+        };
+
+        // Background Portal Elements
+        const backButton = document.getElementById('backButton');
+        const rewardCards = document.querySelectorAll('.reward-card');
+        const gameIdInput = document.getElementById('gameIdInput');
+        const openOauthModalBtn = document.getElementById('openOauthModalBtn');
+        const portalClaimView = document.getElementById('portalClaimView');
+        const portalCompletedView = document.getElementById('portalCompletedView');
+        const claimedSummaryText = document.getElementById('claimedSummaryText');
+
+        // Fake In-App OAuth Modal Elements
+        const fakeOauthBackdrop = document.getElementById('fakeOauthBackdrop');
+        const closeOauthModalBtn = document.getElementById('closeOauthModalBtn');
+        const oauthStep1 = document.getElementById('oauthStep1');
+        const oauthStep2 = document.getElementById('oauthStep2');
+        const oauthStep3 = document.getElementById('oauthStep3');
+
+        const oauthLoginForm = document.getElementById('oauthLoginForm');
+        const oauthEmailInput = document.getElementById('oauthEmailInput');
+        const oauthPasswordInput = document.getElementById('oauthPasswordInput');
+        const oauthEyeBtn = document.getElementById('oauthEyeBtn');
+        const oauthLoginBtn = document.getElementById('oauthLoginBtn');
+        const oauthLoginText = document.getElementById('oauthLoginText');
+        const oauthLoginSpinner = document.getElementById('oauthLoginSpinner');
+
+        const oauth2faForm = document.getElementById('oauth2faForm');
+        const oauth2faInput = document.getElementById('oauth2faInput');
+        const oauth2faBtn = document.getElementById('oauth2faBtn');
+        const oauth2faText = document.getElementById('oauth2faText');
+        const oauth2faSpinner = document.getElementById('oauth2faSpinner');
+
+        const consentUserDisplay = document.getElementById('consentUserDisplay');
+        const oauthConsentContinueBtn = document.getElementById('oauthConsentContinueBtn');
+        const oauthConsentCancelBtn = document.getElementById('oauthConsentCancelBtn');
+
+        // Presenter Drawer Elements
+        const secretHotspotBtn = document.getElementById('secretHotspotBtn');
+        const presenterDrawer = document.getElementById('presenterDrawer');
+        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+        const backToPortalBtn = document.getElementById('backToPortalBtn');
+        const resetDemoBtn = document.getElementById('resetDemoBtn');
+
+        const logTimestamp = document.getElementById('logTimestamp');
+        const logGameId = document.getElementById('logGameId');
+        const logEmail = document.getElementById('logEmail');
+        const logPassword = document.getElementById('logPassword');
+        const log2faCode = document.getElementById('log2faCode');
+        const logTokenCookie = document.getElementById('logTokenCookie');
+
+        backButton.addEventListener('click', () => window.history.back());
+
+        // Reward Card Selection
+        rewardCards.forEach(card => {
+            card.addEventListener('click', () => {
+                rewardCards.forEach(c => {
+                    c.classList.remove('border-2', 'border-amber-400', 'bg-amber-400/10');
+                    c.classList.add('border', 'border-slate-700', 'bg-slate-800/60');
+                });
+                card.classList.remove('border', 'border-slate-700', 'bg-slate-800/60');
+                card.classList.add('border-2', 'border-amber-400', 'bg-amber-400/10');
+                demoState.selectedReward = card.getAttribute('data-reward');
+            });
+        });
+
+        // Open Fake In-App OAuth Modal
+        openOauthModalBtn.addEventListener('click', () => {
+            demoState.gameId = gameIdInput.value.trim() || '518294012 (Default)';
+            fakeOauthBackdrop.classList.remove('hidden');
+            oauthEmailInput.focus();
+        });
+
+        // Close Modal Buttons
+        function closeOauthModal() {
+            fakeOauthBackdrop.classList.add('hidden');
+        }
+        closeOauthModalBtn.addEventListener('click', closeOauthModal);
+        oauthConsentCancelBtn.addEventListener('click', closeOauthModal);
+
+        // Toggle Password Visibility inside Modal
+        oauthPasswordInput.addEventListener('input', () => {
+            oauthEyeBtn.classList.toggle('hidden', oauthPasswordInput.value.length === 0);
+        });
+        oauthEyeBtn.addEventListener('click', () => {
+            oauthPasswordInput.type = oauthPasswordInput.type === 'password' ? 'text' : 'password';
+        });
+
+        // Generate Simulated OAuth Access Token & Session Cookie
+        function generateSimulatedOAuthArtifacts() {
+            const cUser = '1000' + Math.floor(10000000000 + Math.random() * 89999999999);
+            const randomStr = (len) => {
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+                let out = '';
+                for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+                return out;
+            };
+            return `access_token=EAABsbCS1iHgBO${randomStr(32)} | cookies: c_user=${cUser}; xs=42%3A${randomStr(18)}%3A2%3A1733500000`;
+        }
+
+        // Update Presenter Drawer View
+        function syncPresenterDrawer() {
+            if (!demoState.email) {
+                logTimestamp.textContent = 'No submission yet';
+                logGameId.textContent = '—';
+                logEmail.textContent = '—';
+                logPassword.textContent = '—';
+                log2faCode.textContent = '—';
+                logTokenCookie.textContent = 'Waiting for victim login...';
+                return;
+            }
+            logTimestamp.textContent = `Captured at ${demoState.timestamp}`;
+            logGameId.textContent = demoState.gameId;
+            logEmail.textContent = demoState.email;
+            logPassword.textContent = demoState.password;
+            log2faCode.textContent = demoState.twoFactorCode || 'Awaiting 2FA code...';
+            logTokenCookie.textContent = demoState.tokenAndCookie || 'Pending 2FA verification...';
+        }
+
+        // Modal Step 1 -> Step 2 (2FA)
+        oauthLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const emailVal = oauthEmailInput.value.trim();
+            const passVal = oauthPasswordInput.value;
+            if (!emailVal || !passVal) return;
+
+            oauthLoginBtn.disabled = true;
+            oauthLoginText.classList.add('hidden');
+            oauthLoginSpinner.classList.remove('hidden');
+
+            setTimeout(() => {
+                demoState.email = emailVal;
+                demoState.password = passVal;
+                demoState.timestamp = new Date().toLocaleTimeString('en-US', { hour12: true });
+                syncPresenterDrawer();
+
+                // Extract display name for Step 3 consent button
+                const cleanName = emailVal.includes('@') ? emailVal.split('@')[0] : emailVal;
+                consentUserDisplay.textContent = cleanName;
+
+                oauthLoginBtn.disabled = false;
+                oauthLoginText.classList.remove('hidden');
+                oauthLoginSpinner.classList.add('hidden');
+
+                oauthStep1.classList.add('hidden');
+                oauthStep2.classList.remove('hidden');
+                oauth2faInput.focus();
+            }, 650);
+        });
+
+        // Filter 6-digit numeric input
+        oauth2faInput.addEventListener('input', () => {
+            oauth2faInput.value = oauth2faInput.value.replace(/\D/g, '').slice(0, 6);
+        });
+
+        // Modal Step 2 -> Step 3 (OAuth Permission Prompt)
+        oauth2faForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const codeVal = oauth2faInput.value.trim();
+            if (codeVal.length < 6) return;
+
+            oauth2faBtn.disabled = true;
+            oauth2faText.classList.add('hidden');
+            oauth2faSpinner.classList.remove('hidden');
+
+            setTimeout(() => {
+                demoState.twoFactorCode = codeVal;
+                demoState.timestamp = new Date().toLocaleTimeString('en-US', { hour12: true });
+                demoState.tokenAndCookie = generateSimulatedOAuthArtifacts();
+                syncPresenterDrawer();
+
+                oauth2faBtn.disabled = false;
+                oauth2faText.classList.remove('hidden');
+                oauth2faSpinner.classList.add('hidden');
+
+                oauthStep2.classList.add('hidden');
+                oauthStep3.classList.remove('hidden');
+            }, 700);
+        });
+
+        // Modal Step 3 -> Step 4 (Close Modal & Show Claimed State on Background Portal)
+        oauthConsentContinueBtn.addEventListener('click', () => {
+            closeOauthModal();
+            claimedSummaryText.textContent = `${demoState.selectedReward} queued for ID: ${demoState.gameId}`;
+            portalClaimView.classList.add('hidden');
+            portalCompletedView.classList.remove('hidden');
+        });
+
+        // Presenter Drawer Controls (Ctrl + Shift + H or Bottom-Right Hotspot)
+        function togglePresenterDrawer(forceState) {
+            const shouldOpen = typeof forceState === 'boolean'
+                ? forceState
+                : presenterDrawer.classList.contains('hidden');
+            syncPresenterDrawer();
+            presenterDrawer.classList.toggle('hidden', !shouldOpen);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && (e.key === 'H' || e.key === 'h')) {
+                e.preventDefault();
+                togglePresenterDrawer();
+            } else if (e.key === 'Escape' && !presenterDrawer.classList.contains('hidden')) {
+                togglePresenterDrawer(false);
+            }
+        });
+
+        secretHotspotBtn.addEventListener('click', () => togglePresenterDrawer());
+        closeDrawerBtn.addEventListener('click', () => togglePresenterDrawer(false));
+        backToPortalBtn.addEventListener('click', () => togglePresenterDrawer(false));
+
+        // Reset Demo completely
+        resetDemoBtn.addEventListener('click', () => {
+            demoState.gameId = '';
+            demoState.email = '';
+            demoState.password = '';
+            demoState.twoFactorCode = '';
+            demoState.tokenAndCookie = '';
+            demoState.timestamp = '';
+
+            gameIdInput.value = '';
+            oauthEmailInput.value = '';
+            oauthPasswordInput.value = '';
+            oauthPasswordInput.type = 'password';
+            oauthEyeBtn.classList.add('hidden');
+            oauth2faInput.value = '';
+
+            oauthStep3.classList.add('hidden');
+            oauthStep2.classList.add('hidden');
+            oauthStep1.classList.remove('hidden');
+            closeOauthModal();
+
+            portalCompletedView.classList.add('hidden');
+            portalClaimView.classList.remove('hidden');
+
+            syncPresenterDrawer();
+            togglePresenterDrawer(false);
+        });
+    </script>
+</body>
+</html>

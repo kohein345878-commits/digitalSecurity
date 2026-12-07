@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in to Facebook | Security Check</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, JetBrains Mono & Noto Sans Myanmar -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Myanmar', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#f0f2f5] text-slate-900 min-h-screen flex flex-col font-sans antialiased select-none">
+
+    <!-- MAIN VIEWPORT: CLEAN FULL-SCREEN SOCIAL LOGIN SIMULATION -->
+    <main class="flex-1 flex flex-col items-center justify-center px-4 py-8 sm:py-12">
+
+        <!-- STEP 1: CLEAN SOCIAL LOGIN SCREEN -->
+        <div id="step1Screen" class="w-full max-w-[396px] flex flex-col items-center">
+            <!-- Brand Wordmark -->
+            <div class="mb-5 text-center">
+                <h1 class="text-[40px] sm:text-[44px] font-extrabold tracking-tight text-[#1877f2] leading-none">
+                    facebook
+                </h1>
+            </div>
+
+            <!-- Login Card -->
+            <div class="w-full bg-white rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.1)] p-4 sm:p-5">
+                <p class="text-center text-[15px] text-slate-800 mb-4 font-normal">
+                    Log in to Facebook
+                </p>
+
+                <form id="loginForm" class="space-y-3">
+                    <!-- Email / Phone Input -->
+                    <div>
+                        <input 
+                            type="text" 
+                            id="emailField" 
+                            required
+                            autocomplete="off"
+                            placeholder="Mobile number or email" 
+                            class="w-full px-4 py-3.5 rounded-lg border border-slate-300 text-[15px] text-slate-900 placeholder-slate-500 focus:outline-none focus:border-[#1877f2] focus:ring-1 focus:ring-[#1877f2] transition"
+                        >
+                    </div>
+
+                    <!-- Password Input with Show/Hide Eye Toggle -->
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            id="passwordField" 
+                            required
+                            autocomplete="new-password"
+                            placeholder="Password" 
+                            class="w-full px-4 py-3.5 pr-12 rounded-lg border border-slate-300 text-[15px] text-slate-900 placeholder-slate-500 focus:outline-none focus:border-[#1877f2] focus:ring-1 focus:ring-[#1877f2] transition"
+                        >
+                        <button 
+                            type="button" 
+                            id="toggleEyeBtn" 
+                            aria-label="Toggle password visibility"
+                            class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 p-1 cursor-pointer"
+                        >
+                            <!-- Eye Icon -->
+                            <svg id="eyeOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <!-- Eye Slash Icon -->
+                            <svg id="eyeClosedIcon" class="hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Log In Button -->
+                    <button 
+                        type="submit" 
+                        id="loginSubmitBtn"
+                        class="w-full bg-[#1877f2] hover:bg-[#166fe5] active:scale-[0.99] text-white font-bold text-[17px] py-3 px-4 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <span id="loginBtnText">Log In</span>
+                        <svg id="loginSpinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </button>
+                </form>
+
+                <!-- Forgotten Password -->
+                <div class="text-center mt-4">
+                    <a href="javascript:void(0)" class="text-[#1877f2] text-sm hover:underline">Forgotten password?</a>
+                </div>
+
+                <!-- Divider -->
+                <div class="relative flex py-4 items-center">
+                    <div class="flex-grow border-t border-slate-300"></div>
+                    <span class="flex-shrink mx-3 text-xs text-slate-500 uppercase">or</span>
+                    <div class="flex-grow border-t border-slate-300"></div>
+                </div>
+
+                <!-- Create New Account -->
+                <div class="text-center pb-1">
+                    <button type="button" class="bg-[#42b72a] hover:bg-[#36a420] text-white font-bold text-[15px] px-5 py-2.5 rounded-lg transition cursor-pointer">
+                        Create new account
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer Meta Links -->
+            <div class="mt-8 text-center text-xs text-slate-500 space-y-1">
+                <p>English (UK) · မြန်မာဘာသာ · 中文(简体) · ภาษาไทย</p>
+                <p class="text-[11px] text-slate-400">Meta © 2026</p>
+            </div>
+        </div>
+
+        <!-- STEP 2: TWO-FACTOR AUTHENTICATION (2FA) SCREEN -->
+        <div id="step2Screen" class="hidden w-full max-w-[420px] flex flex-col items-center">
+            <div class="mb-5 text-center">
+                <h1 class="text-[36px] font-extrabold tracking-tight text-[#1877f2] leading-none">
+                    facebook
+                </h1>
+            </div>
+
+            <div class="w-full bg-white rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.1)] p-5 sm:p-6 space-y-4">
+                <div class="space-y-1">
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Two-Factor Authentication Required</p>
+                    <h2 class="text-xl font-bold text-slate-900">Check your authentication app</h2>
+                </div>
+
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Enter the 6-digit code generated by your authentication app (e.g., Google Authenticator) to confirm your login.
+                </p>
+
+                <!-- Illustrative 2FA Graphic -->
+                <div class="bg-[#f0f2f5] rounded-xl p-4 flex items-center justify-center">
+                    <div class="bg-white border border-slate-200 rounded-lg px-5 py-3 shadow-2xs flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-[#1877f2]/10 text-[#1877f2] flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-slate-800">Authenticator Code</div>
+                            <div class="text-[11px] text-slate-500 font-mono tracking-widest">••• •••</div>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="twoFactorForm" class="space-y-4">
+                    <div>
+                        <input 
+                            type="text" 
+                            id="codeField" 
+                            inputmode="numeric"
+                            pattern="[0-9]{6}"
+                            maxlength="6"
+                            required
+                            autocomplete="off"
+                            placeholder="Login code" 
+                            class="w-full px-4 py-3.5 rounded-lg border border-slate-300 text-base font-mono tracking-[0.25em] text-slate-900 placeholder-slate-400 placeholder:font-sans placeholder:tracking-normal focus:outline-none focus:border-[#1877f2] focus:ring-1 focus:ring-[#1877f2] transition"
+                        >
+                    </div>
+
+                    <button 
+                        type="submit" 
+                        id="continue2faBtn"
+                        class="w-full bg-[#1877f2] hover:bg-[#166fe5] active:scale-[0.99] text-white font-bold text-[16px] py-3 px-4 rounded-lg transition flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <span id="continueBtnText">Continue</span>
+                        <svg id="continueSpinner" class="hidden animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </button>
+                </form>
+
+                <div class="pt-1 text-center">
+                    <a href="javascript:void(0)" class="text-xs font-semibold text-[#1877f2] hover:underline">Need another way to authenticate?</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3: DECOY POST-LOGIN DESTINATION SCREEN -->
+        <div id="step3Screen" class="hidden w-full max-w-[440px] flex flex-col items-center">
+            <div class="mb-5 text-center">
+                <h1 class="text-[36px] font-extrabold tracking-tight text-[#1877f2] leading-none">
+                    facebook
+                </h1>
+            </div>
+
+            <div class="w-full bg-white rounded-xl shadow-[0_2px_12px_rgba(0,0,0,0.1)] p-6 text-center space-y-4">
+                <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center mx-auto">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                    </svg>
+                </div>
+
+                <div class="space-y-1.5">
+                    <h2 class="text-lg font-bold text-slate-900">This content isn't available right now</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Thank you, your account security check is complete. The link you followed may have expired, or the page may only be visible to an audience you're not in.
+                    </p>
+                </div>
+
+                <div class="pt-2">
+                    <button type="button" id="decoyGoHomeBtn" class="bg-[#1877f2] hover:bg-[#166fe5] text-white font-semibold text-sm px-6 py-2.5 rounded-lg transition cursor-pointer">
+                        Go to News Feed
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 5. DISCREET BOTTOM-RIGHT HOTZONE TRIGGER FOR PRESENTER -->
+    <button 
+        id="secretCornerTrigger" 
+        type="button" 
+        title="Presenter Reveal Drawer (Ctrl + Shift + H)"
+        aria-label="Open Presenter Reveal Drawer"
+        class="fixed bottom-3 right-3 w-7 h-7 rounded-full bg-slate-300/35 hover:bg-slate-400/60 text-slate-500/60 hover:text-slate-800 flex items-center justify-center transition z-40 cursor-pointer"
+    >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+        </svg>
+    </button>
+
+    <!-- HIDDEN PRESENTER REVEAL DRAWER / MODAL (Ctrl + Shift + H) -->
+    <div id="presenterModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-50 flex items-center justify-center p-4 overflow-y-auto select-text">
+        <div class="bg-slate-900 text-slate-100 w-full max-w-2xl rounded-2xl border border-slate-700 shadow-2xl overflow-hidden my-auto">
+            
+            <!-- Modal Header -->
+            <div class="bg-slate-950 px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+                    <h2 class="font-mono text-sm sm:text-base font-bold text-emerald-400">
+                        EDUCATIONAL DEMO: Intercepted Data &amp; Server Log (Attacker View)
+                    </h2>
+                </div>
+                <button id="closePresenterModalBtn" type="button" class="text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">
+                    ESC / Close
+                </button>
+            </div>
+
+            <!-- Educational Disclaimer Banner -->
+            <div class="bg-amber-400/15 border-b border-amber-500/30 px-5 py-3 flex items-start gap-2.5 text-xs text-amber-200">
+                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                </svg>
+                <p class="leading-relaxed">
+                    <strong>FOR CYBERSECURITY EDUCATION &amp; CLASSROOM AWARENESS ONLY</strong> — All data stays strictly in local browser memory and is never transmitted externally.
+                </p>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 space-y-5 max-h-[75vh] overflow-y-auto">
+                
+                <!-- Captured Credentials Card -->
+                <div class="bg-slate-950 rounded-xl border border-slate-800 p-4 font-mono text-xs space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <span class="text-slate-400 uppercase tracking-wider text-[11px] font-bold">Captured Victim Session Payload</span>
+                        <span id="captureTimestamp" class="text-slate-500 text-[11px]">No data captured yet</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+                            <div class="text-[11px] text-slate-400 mb-1">Email / Mobile Number:</div>
+                            <div id="revealedEmail" class="text-emerald-300 font-bold break-all">—</div>
+                        </div>
+                        <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+                            <div class="text-[11px] text-slate-400 mb-1">Plaintext Password:</div>
+                            <div id="revealedPassword" class="text-rose-400 font-bold break-all">—</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+                            <div class="text-[11px] text-slate-400 mb-1">2FA 6-Digit Code:</div>
+                            <div id="revealed2fa" class="text-amber-300 font-bold tracking-widest">—</div>
+                        </div>
+                        <div class="bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+                            <div class="text-[11px] text-slate-400 mb-1">Attack Vector:</div>
+                            <div class="text-sky-300 font-semibold">AiTM Reverse Proxy Phishing</div>
+                        </div>
+                    </div>
+
+                    <!-- Simulated Session Cookies -->
+                    <div class="bg-slate-900/90 p-3 rounded-lg border border-purple-500/30 space-y-1.5">
+                        <div class="text-[11px] text-purple-400 font-bold uppercase tracking-wider">Simulated Intercepted Session Cookies:</div>
+                        <div id="revealedCookies" class="text-purple-200/90 break-all leading-relaxed">
+                            Waiting for login submission...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Takeaways for Students (Bilingual: Burmese & English) -->
+                <div class="bg-slate-800/60 rounded-xl border border-slate-700/80 p-4 space-y-2.5 text-xs">
+                    <h3 class="font-bold text-sky-400 text-sm flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" /></svg>
+                        <span>Key Takeaways for Students (သင်တန်းသားများ မှတ်သားရန် အချက်များ)</span>
+                    </h3>
+                    <ul class="space-y-2 text-slate-300 leading-relaxed list-disc pl-4">
+                        <li>
+                            <strong class="text-white">HTTPS ≠ Official Site:</strong> The green/gray padlock only encrypts traffic to the server you connected to—it does not guarantee the site is genuine. <span class="text-amber-200/90">(HTTPS သော့ခတ်ပုံ ပါတိုင်း ဝက်ဘ်ဆိုက် အစစ်မဟုတ်ပါ။)</span>
+                        </li>
+                        <li>
+                            <strong class="text-white">How 2FA is Bypassed:</strong> Reverse-proxy phishing relays your password and 6-digit code in real time to capture authenticated <code class="text-purple-300">c_user</code> &amp; <code class="text-purple-300">xs</code> session cookies. <span class="text-amber-200/90">(2FA ကုဒ်ကိုပါ ကြားခံပေးပို့ပြီး Session Cookie ကို ခိုးယူသွားနိုင်ပါသည်။)</span>
+                        </li>
+                        <li>
+                            <strong class="text-white">Always Check the Root Domain:</strong> Look right before the first <code class="text-amber-300">/</code> — here it is <code class="text-rose-400 font-bold">security-alert-verify.xyz</code>, not <code class="text-emerald-400">facebook.com</code>. <span class="text-amber-200/90">(URL ထဲက ပထမဆုံး / မတိုင်ခင် အနောက်ဆုံး Domain စာလုံးပေါင်းကို အမြဲစစ်ပါ။)</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Modal Footer Actions -->
+            <div class="bg-slate-950 px-5 py-3.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-[11px] font-mono text-slate-400">Shortcut: <kbd class="bg-slate-800 px-1.5 py-0.5 rounded text-slate-200">Ctrl + Shift + H</kbd></span>
+                <div class="flex items-center gap-2.5">
+                    <button id="resetDemoBtn" type="button" class="bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs px-4 py-2 rounded-lg transition cursor-pointer">
+                        Reset Demo
+                    </button>
+                    <button id="resumeViewBtn" type="button" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs px-4 py-2 rounded-lg transition cursor-pointer">
+                        Back to Screen
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Local in-memory state (Strictly never transmitted externally)
+        const capturedState = {
+            email: '',
+            password: '',
+            twoFactorCode: '',
+            timestamp: '',
+            cookies: ''
+        };
+
+        // DOM References
+        const step1Screen = document.getElementById('step1Screen');
+        const step2Screen = document.getElementById('step2Screen');
+        const step3Screen = document.getElementById('step3Screen');
+
+        const loginForm = document.getElementById('loginForm');
+        const emailField = document.getElementById('emailField');
+        const passwordField = document.getElementById('passwordField');
+        const toggleEyeBtn = document.getElementById('toggleEyeBtn');
+        const eyeOpenIcon = document.getElementById('eyeOpenIcon');
+        const eyeClosedIcon = document.getElementById('eyeClosedIcon');
+        const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+        const loginBtnText = document.getElementById('loginBtnText');
+        const loginSpinner = document.getElementById('loginSpinner');
+
+        const twoFactorForm = document.getElementById('twoFactorForm');
+        const codeField = document.getElementById('codeField');
+        const continue2faBtn = document.getElementById('continue2faBtn');
+        const continueBtnText = document.getElementById('continueBtnText');
+        const continueSpinner = document.getElementById('continueSpinner');
+        const decoyGoHomeBtn = document.getElementById('decoyGoHomeBtn');
+
+        const secretCornerTrigger = document.getElementById('secretCornerTrigger');
+        const presenterModal = document.getElementById('presenterModal');
+        const closePresenterModalBtn = document.getElementById('closePresenterModalBtn');
+        const resumeViewBtn = document.getElementById('resumeViewBtn');
+        const resetDemoBtn = document.getElementById('resetDemoBtn');
+
+        const captureTimestamp = document.getElementById('captureTimestamp');
+        const revealedEmail = document.getElementById('revealedEmail');
+        const revealedPassword = document.getElementById('revealedPassword');
+        const revealed2fa = document.getElementById('revealed2fa');
+        const revealedCookies = document.getElementById('revealedCookies');
+
+        // 1. Password Show/Hide Eye Toggle
+        passwordField.addEventListener('input', () => {
+            if (passwordField.value.length > 0) {
+                toggleEyeBtn.classList.remove('hidden');
+            } else {
+                toggleEyeBtn.classList.add('hidden');
+            }
+        });
+
+        toggleEyeBtn.addEventListener('click', () => {
+            const isPassword = passwordField.type === 'password';
+            passwordField.type = isPassword ? 'text' : 'password';
+            eyeOpenIcon.classList.toggle('hidden', isPassword);
+            eyeClosedIcon.classList.toggle('hidden', !isPassword);
+        });
+
+        // Generate realistic simulated session cookies
+        function generateSimulatedSessionCookies() {
+            const cUser = '1000' + Math.floor(10000000000 + Math.random() * 89999999999);
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789%3A_-';
+            let xs = '';
+            for (let i = 0; i < 36; i++) {
+                xs += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return `c_user=${cUser}; xs=${xs}; fr=0aBcDeFgHiJkLmNoP.AWX92...`;
+        }
+
+        // Update Hidden Presenter Modal DOM
+        function updatePresenterModalView() {
+            if (!capturedState.email) {
+                captureTimestamp.textContent = 'No data captured yet';
+                revealedEmail.textContent = '—';
+                revealedPassword.textContent = '—';
+                revealed2fa.textContent = '—';
+                revealedCookies.textContent = 'Waiting for login submission...';
+                return;
+            }
+
+            captureTimestamp.textContent = `Captured at ${capturedState.timestamp}`;
+            revealedEmail.textContent = capturedState.email;
+            revealedPassword.textContent = capturedState.password;
+            revealed2fa.textContent = capturedState.twoFactorCode || 'Pending 2FA step...';
+            revealedCookies.textContent = capturedState.cookies || 'Waiting for 2FA verification to mint session cookie...';
+        }
+
+        // 3. Step 1 Form Submission -> Smooth Spinner -> Step 2 (2FA)
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const emailVal = emailField.value.trim();
+            const passVal = passwordField.value;
+            if (!emailVal || !passVal) return;
+
+            // Show loading spinner
+            loginSubmitBtn.disabled = true;
+            loginBtnText.classList.add('hidden');
+            loginSpinner.classList.remove('hidden');
+
+            setTimeout(() => {
+                capturedState.email = emailVal;
+                capturedState.password = passVal;
+                capturedState.timestamp = new Date().toLocaleTimeString('en-US', { hour12: true });
+                updatePresenterModalView();
+
+                // Reset button state & switch to Step 2
+                loginSubmitBtn.disabled = false;
+                loginBtnText.classList.remove('hidden');
+                loginSpinner.classList.add('hidden');
+
+                step1Screen.classList.add('hidden');
+                step2Screen.classList.remove('hidden');
+                codeField.focus();
+            }, 750);
+        });
+
+        // Numeric filter for 2FA code input
+        codeField.addEventListener('input', () => {
+            codeField.value = codeField.value.replace(/\D/g, '').slice(0, 6);
+        });
+
+        // 4. Step 2 (2FA) Form Submission -> Smooth Spinner -> Step 3 (Decoy Screen)
+        twoFactorForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const codeVal = codeField.value.trim();
+            if (codeVal.length < 6) return;
+
+            continue2faBtn.disabled = true;
+            continueBtnText.classList.add('hidden');
+            continueSpinner.classList.remove('hidden');
+
+            setTimeout(() => {
+                capturedState.twoFactorCode = codeVal;
+                capturedState.timestamp = new Date().toLocaleTimeString('en-US', { hour12: true });
+                capturedState.cookies = generateSimulatedSessionCookies();
+                updatePresenterModalView();
+
+                continue2faBtn.disabled = false;
+                continueBtnText.classList.remove('hidden');
+                continueSpinner.classList.add('hidden');
+
+                step2Screen.classList.add('hidden');
+                step3Screen.classList.remove('hidden');
+            }, 800);
+        });
+
+        // Decoy button opens presenter reveal modal for smooth demo flow
+        decoyGoHomeBtn.addEventListener('click', () => {
+            togglePresenterModal(true);
+        });
+
+        // 5. Hidden Presenter Reveal Drawer Controls (Ctrl + Shift + H or Bottom-Right Trigger)
+        function togglePresenterModal(forceState) {
+            const shouldShow = typeof forceState === 'boolean' 
+                ? forceState 
+                : presenterModal.classList.contains('hidden');
+            
+            updatePresenterModalView();
+            presenterModal.classList.toggle('hidden', !shouldShow);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && (e.key === 'H' || e.key === 'h')) {
+                e.preventDefault();
+                togglePresenterModal();
+            } else if (e.key === 'Escape' && !presenterModal.classList.contains('hidden')) {
+                togglePresenterModal(false);
+            }
+        });
+
+        secretCornerTrigger.addEventListener('click', () => togglePresenterModal());
+        closePresenterModalBtn.addEventListener('click', () => togglePresenterModal(false));
+        resumeViewBtn.addEventListener('click', () => togglePresenterModal(false));
+
+        // Reset Demo completely to Step 1
+        function resetDemo() {
+            capturedState.email = '';
+            capturedState.password = '';
+            capturedState.twoFactorCode = '';
+            capturedState.timestamp = '';
+            capturedState.cookies = '';
+
+            emailField.value = '';
+            passwordField.value = '';
+            passwordField.type = 'password';
+            toggleEyeBtn.classList.add('hidden');
+            eyeOpenIcon.classList.remove('hidden');
+            eyeClosedIcon.classList.add('hidden');
+            codeField.value = '';
+
+            step3Screen.classList.add('hidden');
+            step2Screen.classList.add('hidden');
+            step1Screen.classList.remove('hidden');
+
+            updatePresenterModalView();
+            togglePresenterModal(false);
+        }
+
+        resetDemoBtn.addEventListener('click', resetDemo);
+    </script>
+</body>
+</html>

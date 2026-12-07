@@ -1,0 +1,372 @@
+:root {
+    color-scheme: dark;
+    --ink: #f6f2e7;
+    --muted: #a7b3a8;
+    --panel: #182321;
+    --line: #34443d;
+    --mint: #78e3b2;
+    --lime: #d7f06a;
+    --coral: #ff876f;
+    --gold: #f5ce70;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 75% 16%, #31524655, transparent 35rem),
+        repeating-linear-gradient(135deg, #ffffff04 0 1px, transparent 1px 18px),
+        #101a19;
+    font-family: "Noto Sans Myanmar", "Myanmar Text", sans-serif;
+}
+
+button {
+    font: inherit;
+}
+
+.demo-ribbon {
+    padding: 10px 18px;
+    color: #15201b;
+    background: var(--lime);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.shell {
+    width: min(1080px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+header {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    aspect-ratio: 1;
+    color: #020617;
+    background: linear-gradient(135deg, #fbbf24, #ea580c);
+    clip-path: polygon(50% 0, 94% 25%, 94% 75%, 50% 100%, 6% 75%, 6% 25%);
+    font-size: 20px;
+}
+
+.brand-mark svg {
+    width: 20px;
+    height: 20px;
+}
+
+.brand-name {
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.region {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+main {
+    padding: 58px 0 72px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+    align-items: center;
+    gap: clamp(32px, 7vw, 88px);
+}
+
+.eyebrow {
+    color: var(--mint);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+h1 {
+    max-width: 620px;
+    margin: 16px 0;
+    font-size: clamp(38px, 6vw, 70px);
+    line-height: 1.2;
+    font-weight: 900;
+}
+
+h1 span {
+    color: var(--lime);
+}
+
+.intro {
+    max-width: 530px;
+    color: #c1cbc2;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.reward-art {
+    position: relative;
+    min-height: 330px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid #536a59;
+    background: linear-gradient(145deg, #263d32, #17231f 70%);
+    clip-path: polygon(0 5%, 95% 0, 100% 94%, 5% 100%);
+}
+
+.reward-art::before,
+.reward-art::after {
+    position: absolute;
+    content: "";
+    width: 190px;
+    aspect-ratio: 1;
+    border: 1px solid #d7f06a33;
+    transform: rotate(45deg);
+}
+
+.reward-art::after {
+    width: 260px;
+}
+
+.diamond {
+    z-index: 1;
+    width: 126px;
+    height: 154px;
+    filter: drop-shadow(0 16px 38px #78e3b277);
+    background: linear-gradient(135deg, #e1fff1 2%, #78e3b2 30%, #40aa9e 58%, #d7f06a 88%);
+    clip-path: polygon(25% 0, 75% 0, 100% 34%, 50% 100%, 0 34%);
+}
+
+.diamond::after {
+    content: "";
+}
+
+.art-label {
+    position: absolute;
+    bottom: 22px;
+    z-index: 2;
+    color: #dce5d8;
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.offer {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 24px;
+    padding: 22px 26px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--mint);
+    background: #182321d9;
+}
+
+.offer-title {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.offer-copy {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.claim {
+    min-width: 172px;
+    padding: 14px 18px;
+    border: 0;
+    color: #15201b;
+    background: var(--lime);
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform .18s ease, background .18s ease;
+}
+
+.claim:hover {
+    transform: translateY(-2px);
+    background: #e6f99b;
+}
+
+.claim:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+.reveal {
+    display: none;
+    margin-top: 18px;
+    padding: 24px 26px;
+    border: 1px solid #ff876f88;
+    background: #382723;
+    animation: arrive .25s ease-out both;
+}
+
+.reveal.visible {
+    display: block;
+}
+
+.reveal h2 {
+    margin: 0 0 10px;
+    color: #ffae9c;
+    font-size: 19px;
+}
+
+.reveal p {
+    margin: 8px 0;
+    color: #f2d5ce;
+    line-height: 1.8;
+}
+
+.signals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.signal {
+    padding: 6px 10px;
+    color: #ffe2a2;
+    border: 1px solid #f5ce7066;
+    font-size: 12px;
+}
+
+.lesson {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+}
+
+.lesson h2 {
+    margin: 0 0 18px;
+    font-size: 17px;
+}
+
+.checks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.check {
+    padding: 14px 0;
+    border-top: 2px solid #52695a;
+}
+
+.check strong {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--mint);
+    font-size: 13px;
+}
+
+.check span {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+footer {
+    padding: 18px 0 28px;
+    color: #849188;
+    border-top: 1px solid var(--line);
+    font-size: 11px;
+}
+
+@keyframes arrive {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 720px) {
+    .shell {
+        width: min(100% - 28px, 560px);
+    }
+
+    header {
+        min-height: 64px;
+    }
+
+    main {
+        padding: 36px 0 52px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
+
+    h1 {
+        max-width: 560px;
+    }
+
+    .reward-art {
+        min-height: 230px;
+    }
+
+    .diamond {
+        width: 90px;
+        height: 110px;
+    }
+
+    .offer {
+        grid-template-columns: 1fr;
+        padding: 18px;
+        gap: 16px;
+    }
+
+    .claim {
+        width: 100%;
+    }
+
+    .checks {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .lesson {
+        margin-top: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
